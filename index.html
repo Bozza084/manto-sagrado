@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manto Sagrado - Catálogo Premium & Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d; 
+            color: #ffffff;
+        }
+
+        header {
+            background-color: #141414;
+            border-bottom: 1px solid #222;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        header nav button {
+            background: #222;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        header nav button:hover { 
+            background: #ffffff; 
+            color: #000000;
+        }
+
+        /* MENU DE CATEGORIAS ESTILO PREMIUM */
+        .menu-categorias {
+            background-color: #111111;
+            border-bottom: 1px solid #1f1f1f;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 14px 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .menu-categorias button {
+            background: none;
+            border: none;
+            color: #aaaaaa;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .menu-categorias button:hover, .menu-categorias button.ativo {
+            color: #ffffff;
+        }
+
+        .menu-categorias button.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ffffff;
+        }
+
+        /* PAINEL ADMIN EXTENDIDO (DASHBOARD) */
+        .painel-admin {
+            background-color: #141414;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #222;
+            display: none;
+        }
+
+        .painel-admin.ativo { display: block; }
+        
+        .painel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+        }
+
+        .painel-header-esquerda {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* CARDS DO DASHBOARD FINANCEIRO */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card-dash {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: left;
+        }
+
+        .card-dash h4 {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-dash .valor {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .card-dash .valor.verde { color: #25d366; }
+        .card-dash .valor.vermelho { color: #e74c3c; }
+        .card-dash .valor.azul { color: #2980b9; }
+        .card-dash .valor.laranja { color: #e67e22; }
+
+        /* Layout em duas colunas no painel */
+        .painel-conteudo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media(max-width: 900px) {
+            .painel-conteudo { grid-template-columns: 1fr; }
+        }
+
+        .col-painel h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #aaa;
+            border-left: 3px solid #fff;
+            padding-left: 8px;
+        }
+
+        .btn-voltar {
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .btn-voltar:hover { background: #fff; color: #000; }
+
+        .form-grupo { margin-bottom: 15px; }
+        .form-grupo label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 14px; color: #aaa; }
+        
+        .form-grupo input, .form-grupo select, .form-grupo textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #222;
+            background-color: #0d0d0d;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        /* Flexbox para colocar preços lado a lado */
+        .row-precos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-salvar {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-salvar:hover { background-color: #cccccc; }
+
+        /* TABELA DE PEDIDOS E HISTÓRICO */
+        .tabela-wrapper {
+            background-color: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 8px;
+            overflow-x: auto;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        th {
+            background-color: #111;
+            color: #888;
+            font-weight: 600;
+        }
+
+        tr:hover { background-color: #141414; }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .status-badge.pendente { background-color: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+        .status-badge.concluido { background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+
+        .btn-acao-tabela {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+        .btn-acao-tabela:hover { color: #fff; }
+
+        /* Banner Clean */
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200') no-repeat center center/cover;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #141414;
+        }
+
+        .banner h1 { font-size: 26px; font-weight: 700; margin-bottom: 5px; }
+        .banner p { font-size: 13px; color: #888; }
+
+        /* SEÇÃO DE BUSCA LOCALIZADA */
+        .secao-filtros {
+            max-width: 1440px;
+            margin: 25px auto 5px auto;
+            padding: 0 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .filtro-busca {
+            flex: 2;
+            background-color: #141414;
+            border: 1px solid #222;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .filtro-busca:focus { border-color: #444; }
+
+        .filtro-select-time {
+            flex: 1;
+            background-color: #141414;
+            border: 1px solid #222;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Vitrine Container */
+        .container { max-width: 1440px; margin: 20px auto 40px auto; padding: 0 25px; }
+        
+        .secao-vitrine { margin-bottom: 50px; }
+
+        .secao-titulo {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #1f1f1f;
+            padding-bottom: 10px;
+        }
+
+        .secao-titulo.pronta { color: #e74c3c; }
+        .secao-titulo.encomenda { color: #2980b9; }
+
+        /* CARROSSEL */
+        .carrossel-wrapper { position: relative; display: flex; align-items: center; }
+
+        .grid-produtos { 
+            display: flex; 
+            gap: 16px; 
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 5px 2px 15px 2px;
+            width: 100%;
+        }
+
+        .grid-produtos::-webkit-scrollbar { display: none; }
+        .grid-produtos { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* CARD LIMPO */
+        .produto-card {
+            background-color: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #1f1f1f;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            flex: 0 0 calc((100% - (16px * 4)) / 5); 
+            min-width: 240px; 
+        }
+
+        @media(max-width: 1250px) { .produto-card { flex: 0 0 calc((100% - (16px * 2)) / 3); } }
+        @media(max-width: 768px) {
+            .produto-card { flex: 0 0 calc((100% - 16px) / 1.35); } 
+            .seta-carrossel { display: none !important; } 
+            .secao-filtros { flex-direction: column; }
+        }
+
+        .produto-card:hover { transform: translateY(-4px); border-color: #333; }
+
+        .seta-carrossel {
+            position: absolute;
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            transition: 0.2s;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .seta-carrossel:hover { background-color: #ffffff; color: #000000; border-color: #ffffff; }
+        .seta-esq { left: -20px; }
+        .seta-dir { right: -20px; }
+
+        .tag-liga {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #111;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .selo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            z-index: 10;
+        }
+        .selo-pronta { background-color: #e74c3c; }
+        .selo-encomenda { background-color: #2980b9; }
+
+        .produto-imagem-container {
+            width: 100%;
+            height: 320px; 
+            background-color: #0d0d0d;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .produto-imagem-container img { width: 100%; height: 100%; object-fit: contain; }
+
+        .produto-info { padding: 15px 2px 2px 2px; display: flex; flex-direction: column; flex-grow: 1; }
+        
+        .produto-codigo {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #3498db;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        
+        .produto-nome { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 12px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .box-preco-print { background-color: #0d0d0d; border-radius: 8px; padding: 14px 12px; text-align: left; margin-bottom: 12px; border: 1px solid #1a1a1a; }
+        .preco-principal { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .preco-parcelado { font-size: 12px; color: #666; }
+
+        .btn-ver-detalhes {
+            background-color: #ffffff; color: #000000; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; margin-top: auto; width: 100%;
+        }
+        .btn-ver-detalhes:hover { background-color: #cccccc; }
+
+        .btn-deletar { color: #555; border: none; background: none; cursor: pointer; text-decoration: underline; font-size: 11px; margin-top: 12px; text-align: center;}
+        .btn-deletar:hover { color: #ff4d4d; }
+
+        /* MODAL PREMIUM DETAILS */
+        .modal-detalhes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+        .modal-detalhes.ativo { display: flex; }
+        .modal-container { background-color: #141414; border: 1px solid #222; max-width: 1000px; width: 100%; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+
+        @media(max-width: 768px) { .modal-container { grid-template-columns: 1fr; } }
+
+        .modal-fechar { position: absolute; top: 15px; left: 15px; background: #222; border: 1px solid #333; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1010; transition: 0.2s; }
+        .modal-fechar:hover { background: #fff; color: #000; }
+
+        .modal-col-esquerda { background-color: #0d0d0d; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #1f1f1f; }
+        .modal-foto-principal { width: 100%; height: 420px; display: flex; align-items: center; justify-content: center; }
+        .modal-foto-principal img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+        .modal-col-direita { padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .modal-codigo { font-size: 13px; font-weight: 700; color: #2980b9; text-transform: uppercase; margin-bottom: 2px; letter-spacing: 0.5px;}
+        .modal-nome { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .modal-texto-padrao { font-size: 14px; color: #888; line-height: 1.6; margin-bottom: 20px; }
+
+        .modal-box-personalizacao { background-color: #0d0d0d; border: 1px solid #222; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .modal-box-personalizacao label { display: block; font-size: 12px; color: #aaa; margin-bottom: 6px; font-weight: 500; }
+        .modal-box-personalizacao input, .modal-box-personalizacao select { width: 100%; padding: 10px; background-color: #141414; border: 1px solid #222; border-radius: 6px; font-size: 13px; color: #fff; margin-bottom: 12px; }
+
+        .modal-info-tamanhos { font-size: 13px; color: #e74c3c; background-color: rgba(231, 76, 60, 0.08); padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-weight: 600; border: 1px solid rgba(231, 76, 60, 0.15); }
+        .modal-btn-comprar { background-color: transparent; color: #fff; border: 2px solid #25d366; padding: 14px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; width: 100%; text-decoration: none; }
+        .modal-btn-comprar:hover { background-color: #25d366; color: #000; }
+
+        .miniatura-modal { width: 50px; height: 50px; border: 1px solid #333; border-radius: 6px; cursor: pointer; object-fit: cover; opacity: 0.5; transition: 0.2s; margin-right: 5px; }
+        .miniatura-modal:hover, .miniatura-modal.ativa { border-color: #fff; opacity: 1; }
+
+        .aviso-vazio { color: #444; font-size: 14px; font-style: italic; padding: 10px 0; }
+        footer { background-color: #141414; border-top: 1px solid #222; text-align: center; padding: 20px; margin-top: 40px; color: #444; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MANTO SAGRADO</div>
+        <nav>
+            <button onclick="toggleAdmin()">Painel Admin / Dash</button>
+        </nav>
+    </header>
+
+    <nav class="menu-categorias">
+        <button id="cat-Todos" class="ativo" onclick="mudarCategoria('Todos')">Início</button>
+        <button id="cat-Masculina" onclick="mudarCategoria('Masculina')">Masculina</button>
+        <button id="cat-Feminina" onclick="mudarCategoria('Feminina')">Feminina</button>
+        <button id="cat-Retro" onclick="mudarCategoria('Retro')">Retro</button>
+        <button id="cat-Kids" onclick="mudarCategoria('Kids')">Kids</button>
+        <button id="cat-Agasalhos" onclick="mudarCategoria('Agasalhos')">Agasalhos</button>
+    </nav>
+
+    <section class="painel-admin" id="painelAdmin">
+        <div class="painel-header">
+            <div class="painel-header-esquerda">
+                <button class="btn-voltar" onclick="toggleAdmin()">←</button>
+                <h2>Painel Estratégico & Gestão Financeira</h2>
+            </div>
+            <button onclick="limparHistoricoVendas()" style="background:none; border:none; color:#ff4d4d; font-size:11px; cursor:pointer; text-decoration:underline;">Zerar Dashboard</button>
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card-dash">
+                <h4>Faturamento Bruto</h4>
+                <div class="valor" id="dashFaturamento">R$ 0,00</div>
+            </div>
+            <div class="card-dash">
+                <h4>Custo Total (Investido)</h4>
+                <div class="valor laranja" id="dashCustoTotal">R$ 0,00</div>
+            </div>
+            <div class="card-dash">
+                <h4>Lucro Líquido Real</h4>
+                <div class="valor" id="dashLucroLiquido">R$ 0,00</div>
+            </div>
+            <div class="card-dash">
+                <h4>Mantos Vendidos</h4>
+                <div class="valor" id="dashTotalMantos">0 un.</div>
+            </div>
+            <div class="card-dash">
+                <h4>Encomendas Pendentes</h4>
+                <div class="valor azul" id="dashEncomendasPendentes">0 un.</div>
+            </div>
+        </div>
+        
+        <div class="painel-conteudo">
+            <div class="col-painel">
+                <h3>Cadastrar Novo Manto no Catálogo</h3>
+                <form id="formProduto">
+                    <div class="form-grupo">
+                        <label for="codigo">Código do Manto (Sua referência - Ex: FLA-026)</label>
+                        <input type="text" id="codigo" placeholder="Digite seu próprio código personalizado">
+                    </div>
+                    <div class="form-grupo">
+                        <label for="nome">Nome do Manto (Time / Modelo)</label>
+                        <input type="text" id="nome" placeholder="Ex: Real Madrid 25/26 Titular" required>
+                    </div>
+                    
+                    <div class="row-precos">
+                        <div class="form-grupo">
+                            <label for="preco">Preço de Venda (R$)</label>
+                            <input type="number" id="preco" placeholder="Ex: 160" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="precoCusto">Preço de Custo (R$)</label>
+                            <input type="number" id="precoCusto" placeholder="Ex: 65" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="cadastroTime">Vincular a qual Time/Seleção?</label>
+                        <select id="cadastroTime" required></select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="linksImagens">Links das Imagens da Biblioteca (Uma por linha)</label>
+                        <textarea id="linksImagens" rows="3" placeholder="Linha 1: Foto da Capa..." required></textarea>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="status">Tipo de Disponibilidade</label>
+                        <select id="status" onchange="atualizarInterfaceForm()">
+                            <option value="Pronta Entrega">Pronta Entrega (Estoque Local)</option>
+                            <option value="Encomenda">Sob Encomenda (Fornecedor)</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="categoria">Categoria do Produto</label>
+                        <select id="categoria">
+                            <option value="Masculina">Masculina</option>
+                            <option value="Feminina">Feminina</option>
+                            <option value="Retro">Retro</option>
+                            <option value="Kids">Kids</option>
+                            <option value="Agasalhos">Agasalhos</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo" id="grupoTamanhos">
+                        <label for="tamanhos">Tamanhos Disponíveis (Pronta Entrega)</label>
+                        <input type="text" id="tamanhos" placeholder="Ex: P, M, G">
+                    </div>
+                    <div class="form-grupo">
+                        <label for="whatsapp">WhatsApp de Atendimento</label>
+                        <input type="text" id="whatsapp" value="5541987678608" required>
+                    </div>
+                    <button type="submit" class="btn-salvar">Adicionar ao Catálogo</button>
+                </form>
+
+                <div style="background:#0d0d0d; padding:15px; border-radius:8px; border:1px solid #222; margin-top:25px;">
+                    <h3>➕ Gerenciar Times do Catálogo</h3>
+                    <div class="form-grupo" style="margin-top:10px;">
+                        <label>Nome do Novo Time ou Seleção:</label>
+                        <input type="text" id="novoTimeNome" placeholder="Ex: Barcelona ou Customizado">
+                    </div>
+                    <button onclick="adicionarNovoTime()" class="btn-salvar" style="background:#3498db; color:#fff;">Cadastrar Time</button>
+                </div>
+            </div>
+
+            <div class="col-painel">
+                <h3>Histórico de Pedidos e Vendas</h3>
+                
+                <div class="tabela-wrapper" style="margin-bottom: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cód / Manto</th>
+                                <th>Detalhes (Tam/Nome)</th>
+                                <th>Preço / Custo</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaVendasCorpo"></tbody>
+                    </table>
+                </div>
+
+                <h3>Registrar Venda Manual (Pronta Entrega/Direta)</h3>
+                <div style="background:#0d0d0d; padding:15px; border-radius:8px; border:1px solid #222;">
+                    <div class="form-grupo">
+                        <label>Selecione o Manto Vendido:</label>
+                        <select id="vendaManualManto" onchange="atualizarCustoVendaManual()"></select>
+                    </div>
+                    <div class="row-precos">
+                        <div class="form-grupo">
+                            <label>Tamanho Vendido:</label>
+                            <input type="text" id="vendaManualTamanho" placeholder="Ex: G">
+                        </div>
+                        <div class="form-grupo">
+                            <label>Custo de Compra (R$):</label>
+                            <input type="number" id="vendaManualCustoInput" placeholder="Ex: 65">
+                        </div>
+                    </div>
+                    <button onclick="registrarVendaDiretaManual()" class="btn-salvar" style="background-color:#25d366; color:#000;">✓ Computar Venda Concluída</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <h1>OS MANTOS MAIS EXCLUSIVOS</h1>
+        <p>Padrão Premium Importado — Filtros Inteligentes e Gestão por Times Integrados</p>
+    </section>
+
+    <div class="secao-filtros">
+        <input type="text" id="filtroNome" class="filtro-busca" placeholder="🔍 Buscar manto específico por nome ou código...">
+        <select id="filtroTimeSelect" class="filtro-select-time"></select>
+    </div>
+
+    <main class="container">
+        <section class="secao-vitrine">
+            <h2 class="secao-titulo pronta">🔴 Pronta Entrega (Estoque Local)</h2>
+            <div class="carrossel-wrapper">
+                <button class="seta-carrossel seta-esq" onclick="scrollCarrossel('vitrine-pronta', -1)">‹</button>
+                <div class="grid-produtos" id="vitrine-pronta"></div>
+                <button class="seta-carrossel seta-dir" onclick="scrollCarrossel('vitrine-pronta', 1)">›</button>
+            </div>
+        </section>
+
+        <section class="secao-vitrine">
+            <h2 class="secao-titulo encomenda">🔵 Sob Encomenda (Personalizável)</h2>
+            <div class="carrossel-wrapper">
+                <button class="seta-carrossel seta-esq" onclick="scrollCarrossel('vitrine-encomenda', -1)">‹</button>
+                <div class="grid-produtos" id="vitrine-encomenda"></div>
+                <button class="seta-carrossel seta-dir" onclick="scrollCarrossel('vitrine-encomenda', 1)">›</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-detalhes" id="modalDetalhes">
+        <div class="modal-container">
+            <button class="modal-fechar" onclick="fecharModal()">←</button>
+            
+            <div class="modal-col-esquerda">
+                <div class="modal-foto-principal">
+                    <img id="modalImgPrincipal" src="" alt="Manto Ampliado">
+                </div>
+                <div class="galeria-miniaturas" id="modalGaleriaMiniaturas" style="margin-top: 15px;"></div>
+            </div>
+            
+            <div class="modal-col-direita">
+                <div>
+                    <div class="modal-codigo" id="modalCodigoManto">REF-000</div>
+                    <h2 class="modal-nome" id="modalNomeManto">NOME DO MANTO</h2>
+                    <p class="modal-texto-padrao">
+                        Vista sua paixão com o que há de melhor em vestuário esportivo. Tecido de Alta Performance com tecnologia premium que absorve o suor.
+                    </p>
+                    
+                    <div class="box-preco-print" style="margin-bottom: 20px;">
+                        <div class="preco-principal" id="modalPreco">R$ 0,00</div>
+                        <div class="preco-parcelado" id="modalParcelado">ou 3x de R$ 0,00 sem juros</div>
+                    </div>
+
+                    <div id="modalAreaRegraNegocio"></div>
+                </div>
+
+                <div id="modalAreaBotaoWhats"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Manto Sagrado - Todos os direitos reservados.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtZX9IapeTwicyQWKO1Hjp6GFjhWfRJ84",
+            authDomain: "manto-sagrado-fdf56.firebaseapp.com",
+            projectId: "manto-sagrado-fdf56",
+            storageBucket: "manto-sagrado-fdf56.firebasestorage.app",
+            messagingSenderId: "463447651385",
+            appId: "1:463447651385:web:88afb85afe3dc67c0549e8",
+            measurementId: "G-W837PXLCKS"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let produtoAtivoGlobal = null;
+        let categoriaAtivaGlobal = "Todos";
+
+        // Inicialização de locais persistentes para o Financeiro/Times
+        if (!localStorage.getItem('lista_vendas')) {
+            localStorage.setItem('lista_vendas', JSON.stringify([]));
+        }
+        const timesPadrao = ["Flamengo", "Palmeiras", "São Paulo", "Corinthians", "Santos", "Grêmio", "Internacional", "Atlético-MG", "Cruzeiro", "Vasco", "Fluminense", "Botafogo", "Outros/Internacionais"];
+        if(!localStorage.getItem('lista_times')) {
+            localStorage.setItem('lista_times', JSON.stringify(timesPadrao));
+        }
+
+        window.toggleAdmin = function() {
+            const painel = document.getElementById('painelAdmin');
+            if(painel) {
+                painel.classList.toggle('ativo');
+                if(painel.classList.contains('ativo')){
+                    window.atualizarDashboard();
+                    window.carregarSeletorVendasManuais();
+                    window.atualizarListasTimesInterface();
+                }
+            }
+        };
+
+        window.mudarCategoria = function(cat) {
+            categoriaAtivaGlobal = cat;
+            document.querySelectorAll('.menu-categorias button').forEach(b => b.classList.remove('ativo'));
+            const btnCat = document.getElementById(`cat-${cat}`);
+            if(btnCat) btnCat.classList.add('ativo');
+            window.carregaProdutos();
+        };
+
+        window.scrollCarrossel = function(idElemento, direcao) {
+            const container = document.getElementById(idElemento);
+            if(container) {
+                const scrollAmount = container.clientWidth * 0.75;
+                container.scrollBy({ left: scrollAmount * direcao, behavior: 'smooth' });
+            }
+        };
+
+        window.atualizarInterfaceForm = function() {
+            const statusField = document.getElementById('status');
+            const groupTamanhos = document.getElementById('grupoTamanhos');
+            if (statusField && groupTamanhos) {
+                if (statusField.value === "Pronta Entrega") {
+                    groupTamanhos.style.display = "block";
+                } else {
+                    groupTamanhos.style.display = "none";
+                }
+            }
+        };
+
+        window.salvarProduto = async function(e) {
+            if(e) e.preventDefault();
+            const novoManto = {
+                codigo: document.getElementById('codigo').value.trim() || 'REF-' + Math.floor(100 + Math.random() * 900),
+                nome: document.getElementById('nome').value.trim(),
+                preco: parseFloat(document.getElementById('preco').value),
+                precoCusto: parseFloat(document.getElementById('precoCusto').value),
+                time: document.getElementById('cadastroTime').value,
+                imagens: document.getElementById('linksImagens').value.split('\n').filter(l => l.trim() !== ''),
+                status: document.getElementById('status').value,
+                categoria: document.getElementById('categoria').value,
+                tamanhos: document.getElementById('tamanhos').value.trim(),
+                whatsapp: document.getElementById('whatsapp').value.trim()
+            };
+
+            try {
+                await addDoc(collection(db, "produtos"), novoManto);
+                document.getElementById('formProduto').reset();
+                window.atualizarInterfaceForm();
+                await window.carregaProdutos();
+                alert('Manto gravado na nuvem com sucesso!');
+            } catch (error) {
+                alert('Erro ao salvar no banco: ' + error.message);
+            }
+        };
+
+        window.carregaProdutos = async function() {
+            const filtroNomeInput = document.getElementById('filtroNome');
+            const filtroTimeInput = document.getElementById('filtroTimeSelect');
+            const filtroNome = filtroNomeInput ? filtroNomeInput.value.toLowerCase() : '';
+            const filtroTime = filtroTimeInput ? filtroTimeInput.value : 'Todos';
+            
+            const vitrinePronta = document.getElementById('vitrine-pronta');
+            const vitrineEncomenda = document.getElementById('vitrine-encomenda');
+
+            if(vitrinePronta) vitrinePronta.innerHTML = '<div class="aviso-vazio">Buscando mantos na nuvem...</div>';
+            if(vitrineEncomenda) vitrineEncomenda.innerHTML = '<div class="aviso-vazio">Buscando mantos na nuvem...</div>';
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "produtos"));
+                if(vitrinePronta) vitrinePronta.innerHTML = '';
+                if(vitrineEncomenda) vitrineEncomenda.innerHTML = '';
+                
+                let prontosContador = 0;
+                let encomendasContador = 0;
+                window.listaProdutosLocalParaVendas = [];
+
+                querySnapshot.forEach((docSnap) => {
+                    const p = docSnap.data();
+                    p.id = docSnap.id;
+                    window.listaProdutosLocalParaVendas.push(p);
+
+                    const bateNomeCod = p.nome.toLowerCase().includes(filtroNome) || p.codigo.toLowerCase().includes(filtroNome);
+                    const bateTime = filtroTime === "Todos" || p.time === filtroTime;
+                    const bateCategoria = categoriaAtivaGlobal === "Todos" || p.categoria === categoriaAtivaGlobal;
+
+                    if (bateNomeCod && bateTime && bateCategoria) {
+                        const card = document.createElement('div');
+                        card.className = 'produto-card';
+                        card.innerHTML = `
+                            <div class="tag-liga">${p.time}</div>
+                            <div class="selo ${p.status === 'Pronta Entrega' ? 'selo-pronta' : 'selo-encomenda'}">${p.status.toUpperCase()}</div>
+                            <div class="produto-imagem-container">
+                                <img src="${p.imagens[0] || ''}" alt="${p.nome}">
+                            </div>
+                            <div class="produto-info">
+                                <div class="produto-codigo">${p.codigo}</div>
+                                <div class="produto-nome">${p.nome}</div>
+                                <div class="box-preco-print">
+                                    <div class="preco-principal">R$ ${p.preco.toFixed(2).replace('.',',')}</div>
+                                    <div class="preco-parcelado">ou 3x de R$ ${(p.preco/3).toFixed(2).replace('.',',')} sem juros</div>
+                                </div>
+                                <button class="btn-ver-detalhes" id="btn-mod-${p.id}">🔍 Detalhes / Comprar</button>
+                                <button class="btn-deletar" id="btn-del-${p.id}">Remover do Banco</button>
+                            </div>
+                        `;
+
+                        if (p.status === "Pronta Entrega" && vitrinePronta) {
+                            vitrinePronta.appendChild(card);
+                            prontosContador++;
+                        } else if(vitrineEncomenda) {
+                            vitrineEncomenda.appendChild(card);
+                            encomendasContador++;
+                        }
+
+                        setTimeout(() => {
+                            const modBtn = document.getElementById(`btn-mod-${p.id}`);
+                            if(modBtn) modBtn.onclick = () => window.abrirModal(p);
+                            const delBtn = document.getElementById(`btn-del-${p.id}`);
+                            if(delBtn) delBtn.onclick = () => window.deletarProduto(p.id);
+                        }, 50);
+                    }
+                });
+
+                if(prontosContador === 0 && vitrinePronta) vitrinePronta.innerHTML = '<div class="aviso-vazio">Nenhum manto a pronta entrega.</div>';
+                if(encomendasContador === 0 && vitrineEncomenda) vitrineEncomenda.innerHTML = '<div class="aviso-vazio">Nenhum manto sob encomenda.</div>';
+                window.carregarSeletorVendasManuais();
+            } catch (e) {
+                console.error("Erro ao carregar do Firestore: ", e);
+            }
+        };
+
+        window.deletarProduto = async function(id) {
+            if(confirm('Remover este manto definitivamente de TODOS os clientes?')) {
+                try {
+                    await deleteDoc(doc(db, "produtos", id));
+                    await window.carregaProdutos();
+                } catch(e) {
+                    alert("Erro ao deletar: " + e.message);
+                }
+            }
+        };
+
+        window.abrirModal = function(p) {
+            produtoAtivoGlobal = p;
+            document.getElementById('modalCodigoManto').innerText = p.codigo;
+            document.getElementById('modalNomeManto').innerText = p.nome;
+            document.getElementById('modalPreco').innerText = `R$ ${p.preco.toFixed(2).replace('.',',')}`;
+            document.getElementById('modalParcelado').innerText = `ou 3x de R$ ${(p.preco/3).toFixed(2).replace('.',',')} sem juros`;
+            
+            const imgPrincipal = document.getElementById('modalImgPrincipal');
+            if(imgPrincipal) imgPrincipal.src = p.imagens[0] || '';
+
+            const divMiniaturas = document.getElementById('modalGaleriaMiniaturas');
+            if(divMiniaturas) {
+                divMiniaturas.innerHTML = '';
+                p.imagens.forEach((imgSrc, idx) => {
+                    const miniatura = document.createElement('img');
+                    miniatura.className = `miniatura-modal ${idx === 0 ? 'ativa' : ''}`;
+                    miniatura.src = imgSrc;
+                    miniatura.onclick = function() {
+                        document.querySelectorAll('.miniatura-modal').forEach(m => m.classList.remove('ativa'));
+                        miniatura.classList.add('ativa');
+                        if(imgPrincipal) imgPrincipal.src = imgSrc;
+                    };
+                    divMiniaturas.appendChild(miniatura);
+                });
+            }
+
+            const areaRegras = document.getElementById('modalAreaRegraNegocio');
+            const areaBtn = document.getElementById('modalAreaBotaoWhats');
+
+            if(areaRegras && areaBtn) {
+                if(p.status === "Pronta Entrega") {
+                    const tams = p.tamanhos ? p.tamanhos.split(',').map(t => t.trim()) : ['Único'];
+                    let opcoesSelect = tams.map(t => `<option value="${t}">${t}</option>`).join('');
+                    areaRegras.innerHTML = `<div class="modal-box-personalizacao"><label>Tamanho:</label><select id="modalSelectTamanho">${opcoesSelect}</select></div>`;
+                    areaBtn.innerHTML = `<button onclick="window.dispararCompraWhatsapp('Pronta Entrega')" class="modal-btn-comprar">🟢 Garantir via WhatsApp</button>`;
+                } else {
+                    areaRegras.innerHTML = `
+                        <div class="modal-info-tamanhos">📏 Sob Encomenda (P ao XGG)</div>
+                        <div class="modal-box-personalizacao">
+                            <label>Personalização:</label>
+                            <input type="text" id="modalInputNome" placeholder="Nome">
+                            <input type="number" id="modalInputNumero" placeholder="Número">
+                            <select id="modalSelectTamanhoEncomenda"><option value="P">P</option><option value="M">M</option><option value="G">G</option><option value="GG">GG</option></select>
+                        </div>`;
+                    areaBtn.innerHTML = `<button onclick="window.dispararCompraWhatsapp('Encomenda')" class="modal-btn-comprar">🔵 Encomendar via WhatsApp</button>`;
+                }
+            }
+            const modalDet = document.getElementById('modalDetalhes');
+            if(modalDet) modalDet.classList.add('ativo');
+        };
+
+        window.fecharModal = function() {
+            const modalDet = document.getElementById('modalDetalhes');
+            if(modalDet) modalDet.classList.remove('ativo');
+            produtoAtivoGlobal = null;
+        };
+
+        window.dispararCompraWhatsapp = function(tipo) {
+            const p = produtoAtivoGlobal;
+            let mensagem = `Olá! Quero o manto: *${p.nome}* (${p.codigo})\n`;
+            let detalhesVenda = "";
+            
+            if(tipo === 'Pronta Entrega') {
+                const selTam = document.getElementById('modalSelectTamanho');
+                detallesVenda = `Tamanho: ${selTam ? selTam.value : 'Único'}`;
+                mensagem += `📏 ${detallesVenda}\n`;
+            } else {
+                const selTamEnc = document.getElementById('modalSelectTamanhoEncomenda');
+                const inpNome = document.getElementById('modalInputNome');
+                const inpNum = document.getElementById('modalInputNumero');
+                const t = selTamEnc ? selTamEnc.value : 'P';
+                const n = (inpNome && inpNome.value) ? inpNome.value : 'Sem Nome';
+                const num = (inpNum && inpNum.value) ? inpNum.value : 'Sem Número';
+                
+                detallesVenda = `Tam: ${t} (${n} - N° ${num})`;
+                mensagem += `📏 Tamanho: ${t}\n`;
+                mensagem += `✏️ Personalização: ${n} - Nº ${num}\n`;
+            }
+            
+            registrarPedidoDashboard(p, detalhesVenda, tipo);
+            window.open(`https://api.whatsapp.com/send?phone=${p.whatsapp}&text=${encodeURIComponent(mensagem)}`, '_blank');
+        };
+
+        function registrarPedidoDashboard(p, detalhes, tipo) {
+            const vendas = JSON.parse(localStorage.getItem('lista_vendas')) || [];
+            vendas.push({
+                id: Date.now(), 
+                codigo: p.codigo, 
+                nome: p.nome, 
+                detalhes: detalhes, 
+                preco: p.preco, 
+                custo: p.precoCusto, 
+                status: tipo === "Pronta Entrega" ? "Concluído" : "Pendente"
+            });
+            localStorage.setItem('lista_vendas', JSON.stringify(vendas));
+            window.atualizarDashboard();
+        }
+
+        window.carregarSeletorVendasManuais = function() {
+            const lista = window.listaProdutosLocalParaVendas || [];
+            const select = document.getElementById('vendaManualManto');
+            if(!select) return;
+            select.innerHTML = '';
+            lista.forEach(p => { select.innerHTML += `<option value="${p.id}">${p.codigo} - ${p.nome}</option>`; });
+            window.atualizarCustoVendaManual();
+        };
+
+        window.atualizarCustoVendaManual = function() {
+            const lista = window.listaProdutosLocalParaVendas || [];
+            const selectVenda = document.getElementById('vendaManualManto');
+            const custoInput = document.getElementById('vendaManualCustoInput');
+            if(!selectVenda || !custoInput) return;
+            const item = lista.find(p => p.id == selectVenda.value);
+            if(item) {
+                custoInput.value = item.precoCusto;
+            }
+        };
+
+        window.registrarVendaDiretaManual = function() {
+            const lista = window.listaProdutosLocalParaVendas || [];
+            const selectVenda = document.getElementById('vendaManualManto');
+            const tamanhoInput = document.getElementById('vendaManualTamanho');
+            const custoInput = document.getElementById('vendaManualCustoInput');
+            
+            const idSel = selectVenda ? selectVenda.value : null;
+            const item = lista.find(p => p.id == idSel);
+            if(!item) return alert('Selecione um manto válido!');
+
+            const tamanho = tamanhoInput ? tamanhoInput.value.trim() || 'N/A' : 'N/A';
+            const custoPersonalizado = custoInput ? parseFloat(custoInput.value) : item.precoCusto;
+
+            const vendas = JSON.parse(localStorage.getItem('lista_vendas')) || [];
+            vendas.push({
+                id: Date.now(), 
+                codigo: item.codigo, 
+                nome: item.nome, 
+                detalhes: `Venda Direta (Tam: ${tamanho})`, 
+                preco: item.preco, 
+                custo: custoPersonalizado, 
+                status: "Concluído"
+            });
+            localStorage.setItem('lista_vendas', JSON.stringify(vendas));
+            
+            if(tamanhoInput) tamanhoInput.value = '';
+            window.atualizarDashboard();
+            alert('Venda manual computada com sucesso!');
+        };
+
+        window.atualizarDashboard = function() {
+            const vendas = JSON.parse(localStorage.getItem('lista_vendas')) || [];
+            let fat = 0; let custo = 0; let pendentes = 0;
+            const tbody = document.getElementById('tabelaVendasCorpo');
+            if(tbody) tbody.innerHTML = '';
+
+            vendas.forEach(v => {
+                fat += v.preco; custo += v.custo;
+                if(v.status === "Pendente") pendentes++;
+                if(tbody) {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><strong>${v.codigo}</strong><br>${v.nome}</td>
+                            <td>${v.detalhes}</td>
+                            <td>Venda: R$ ${v.preco.toFixed(2)}<br><small style="color:#888">Custo: R$ ${v.custo.toFixed(2)}</small></td>
+                            <td><span class="status-badge ${v.status === 'Concluído' ? 'concluido' : 'pendente'}">${v.status}</span></td>
+                            <td>
+                                ${v.status === 'Pendente' ? `<button onclick="alterarStatusPedido(${v.id})" class="btn-acao-tabela" style="color:#2ecc71">Concluir</button>` : ''}
+                                <button onclick="removerVenda(${v.id})" class="btn-acao-tabela" style="color:#ff4d4d">Deletar</button>
+                            </td>
+                        </tr>`;
+                }
+            });
+
+            const dFat = document.getElementById('dashFaturamento');
+            const dCust = document.getElementById('dashCustoTotal');
+            const dLuc = document.getElementById('dashLucroLiquido');
+            const dTot = document.getElementById('dashTotalMantos');
+            const dPen = document.getElementById('dashEncomendasPendentes');
+
+            if(dFat) dFat.innerText = `R$ ${fat.toFixed(2).replace('.',',')}`;
+            if(dCust) dCust.innerText = `R$ ${custo.toFixed(2).replace('.',',')}`;
+            if(dLuc) dLuc.innerText = `R$ ${(fat - custo).toFixed(2).replace('.',',')}`;
+            if(dTot) dTot.innerText = `${vendas.length} un.`;
+            if(dPen) dPen.innerText = `${pendentes} un.`;
+        };
+
+        window.alterarStatusPedido = function(id) {
+            let vendas = JSON.parse(localStorage.getItem('lista_vendas')) || [];
+            const pedido = vendas.find(v => v.id === id);
+            if(pedido) {
+                pedido.status = "Concluído";
+                localStorage.setItem('lista_vendas', JSON.stringify(vendas));
+                window.atualizarDashboard();
+            }
+        };
+
+        window.removerVenda = function(id) {
+            if(confirm('Excluir esta transação do histórico financeiro?')) {
+                let vendas = JSON.parse(localStorage.getItem('lista_vendas')) || [];
+                vendas = vendas.filter(v => v.id !== id);
+                localStorage.setItem('lista_vendas', JSON.stringify(vendas));
+                window.atualizarDashboard();
+            }
+        };
+
+        window.limparHistoricoVendas = function() {
+            if(confirm('ATENÇÃO: Deseja zerar todo o faturamento, lucro e histórico do dashboard?')) {
+                localStorage.setItem('lista_vendas', JSON.stringify([]));
+                window.atualizarDashboard();
+            }
+        };
+
+        window.atualizarListasTimesInterface = function() {
+            const listagemTimes = JSON.parse(localStorage.getItem('lista_times'));
+            
+            const filtroSelect = document.getElementById('filtroTimeSelect');
+            if(filtroSelect) {
+                const valorSelecionadoAntes = filtroSelect.value || "Todos";
+                filtroSelect.innerHTML = '<option value="Todos">⚽ Todos os Times</option>';
+                listagemTimes.forEach(t => { filtroSelect.innerHTML += `<option value="${t}">${t}</option>`; });
+                filtroSelect.value = valorSelecionadoAntes;
+            }
+            
+            const cadastroSelect = document.getElementById('cadastroTime');
+            if(cadastroSelect) {
+                cadastroSelect.innerHTML = '';
+                listagemTimes.forEach(t => { cadastroSelect.innerHTML += `<option value="${t}">${t}</option>`; });
+            }
+        };
+
+        window.adicionarNovoTime = function() {
+            const inpTime = document.getElementById('novoTimeNome');
+            const n = inpTime ? inpTime.value.trim() : '';
+            if(!n) return alert('Digite o nome do time!');
+            
+            let t = JSON.parse(localStorage.getItem('lista_times'));
+            if(t.includes(n)) return alert('Este time já existe!');
+            
+            t.push(n); 
+            localStorage.setItem('lista_times', JSON.stringify(t));
+            if(inpTime) inpTime.value = '';
+            window.atualizarListasTimesInterface();
+            alert(`Time "${n}" adicionado!`);
+        };
+
+        // Eventos de entrada e escuta
+        setTimeout(() => {
+            const formProd = document.getElementById('formProduto');
+            if(formProd) formProd.onsubmit = window.salvarProduto;
+            
+            const filtroNomeInput = document.getElementById('filtroNome');
+            if(filtroNomeInput) filtroNomeInput.oninput = window.carregaProdutos;
+            
+            const filtroTimeSel = document.getElementById('filtroTimeSelect');
+            if(filtroTimeSel) filtroTimeSel.onchange = window.carregaProdutos;
+        }, 150);
+
+        // Chamadas Automáticas de Inicialização
+        window.atualizarInterfaceForm();
+        window.atualizarListasTimesInterface();
+        window.atualizarDashboard();
+        await window.carregaProdutos();
+    </script>
+</body>
+</html>
